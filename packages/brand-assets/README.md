@@ -6,9 +6,7 @@ Based on Brand Guidelines v2.0 (December 2024).
 
 ## Installation
 
-```bash
-pnpm add @nextnode-solutions/brand-assets
-```
+Add `@nextnode-solutions/brand-assets` as a workspace dependency in Toolkit.
 
 ## Usage
 
