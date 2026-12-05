@@ -1,14 +1,37 @@
-name: Toolkit npm identity probe
+name: Check Toolkit npm publisher authorizations
 
 on:
-    pull_request:
-        branches: [main]
+    push:
+        branches: [diagnose/npm-oidc]
 
 permissions: {}
 
 jobs:
     exchange:
-        if: github.event.pull_request.head.ref == 'diagnose/npm-oidc' && github.event.pull_request.head.repo.full_name == github.repository
+        runs-on: ubuntu-24.04
+        timeout-minutes: 3
         permissions:
             id-token: write
-        uses: NextNodeSolutions/infrastructure/.github/workflows/npm-oidc-probe.yml@1bffdb3fb2a43052413eb2e7ddff6fdba7e70786
+        steps:
+            - run: |
+                  node --input-type=module <<'JS'
+                  const request = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL)
+                  request.searchParams.set('audience', 'npm:registry.npmjs.org')
+                  const identity = await fetch(request, {
+                    headers: { authorization: `Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}` },
+                    redirect: 'error',
+                  })
+                  if (!identity.ok) throw new Error(`GitHub identity request returned HTTP ${identity.status}`)
+                  const { value: assertion } = await identity.json()
+                  const packages = ['canary', 'email-manager', 'logger', 'standards']
+                  for (const name of packages) {
+                    const result = await fetch(`https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/@nextnode-solutions%2f${name}`, {
+                      method: 'POST',
+                      headers: { authorization: `Bearer ${assertion}` },
+                      redirect: 'error',
+                    })
+                    await result.body?.cancel()
+                    console.log(`${name}: npm exchange HTTP ${result.status}`)
+                    if (!result.ok && result.status !== 404) process.exitCode = 1
+                  }
+                  JS
