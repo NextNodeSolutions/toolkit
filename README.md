@@ -11,16 +11,16 @@ pnpm install --frozen-lockfile
 pnpm build
 ```
 
-Read [AGENTS.md](AGENTS.md) before changing a package or adding one. It gives the local checks and package conventions.
+Follow [AGENTS.md](AGENTS.md) for package conventions, local checks and the pull-request workflow.
 
 ## Release a package
 
-Include the intended version in the package's `package.json` and describe its user-facing changes in the package's `CHANGELOG.md`. Merge the reviewed change into `main` after checks pass. The merge starts **Publish packages**, which calls the infrastructure pipeline to build, pack and publish versions missing from npm. It uses the standing pull request as its trigger. Leave that pull request open.
+For a release, update the package's `package.json` version and describe the changes in its `CHANGELOG.md`. Review **Deploy plan** before merging into `main`. It shows every missing version the merge can publish.
 
-Confirm the exact version in npm after the run. If a release fails, check the registry before retrying because other packages may have published.
+The merge updates the standing `main` → `deployments` pull request and starts **Publish packages**. GitHub Actions builds, packs, signs and publishes the selected versions through npm Trusted Publishing. Already published versions are skipped. Verify the exact version on npm after the run. To verify the provenance signature, install that version in a consumer project and run `npm audit signatures`.
 
 Packages publish independently and deployment entries run in parallel. If a change raises a runtime dependency or peer minimum to a new toolkit version, publish and verify that prerequisite in a separate deployment first. Then merge the dependent's version change. Development-only workspace links do not impose release ordering.
 
 ### First deployment and npm access
 
-The npm scope owner follows [npm publisher setup](docs/npm-publishing.md) once per package. GitHub Actions publishes each authorized version automatically.
+The first release needs a one-time npm authorization from the scope owner. **Deploy plan** on the package PR links to the setup. Follow [npm publisher setup](docs/npm-publishing.md) just before merging.
