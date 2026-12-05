@@ -16,7 +16,6 @@ Use `npm trust --help` to check the installed CLI requirements. Sign in interact
 npm trust list @nextnode-solutions/standards
 npm trust list @nextnode-solutions/logger
 npm trust list @nextnode-solutions/email-manager
-npm trust list @nextnode-solutions/brand-assets
 ```
 
 npm permits one trusted publisher per package. Creating a new one fails if one already exists. To replace one, record its ID and configuration, then revoke that specific entry before creating toolkit's trust:
@@ -33,7 +32,6 @@ Revoking an entry removes that entry's OIDC publishing permission. It does not r
 npm trust github @nextnode-solutions/standards --file deploy.yml --repo NextNodeSolutions/toolkit --allow-publish -y
 npm trust github @nextnode-solutions/logger --file deploy.yml --repo NextNodeSolutions/toolkit --allow-publish -y
 npm trust github @nextnode-solutions/email-manager --file deploy.yml --repo NextNodeSolutions/toolkit --allow-publish -y
-npm trust github @nextnode-solutions/brand-assets --file deploy.yml --repo NextNodeSolutions/toolkit --allow-publish -y
 ```
 
 Use the workflow filename, not its full path. These commands match the infrastructure pipeline owner's proposed trust configuration. The canary must establish that npm accepts that cross-repository workflow identity before this becomes a proven release path.
