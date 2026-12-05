@@ -16,7 +16,7 @@ A change that weakens one is wrong, even when it compiles.
 
 - **Keep package implementation inside its owning workspace package.** Share code through declared package dependencies rather than relative imports across package boundaries, so independent builds and npm consumers resolve the same contracts.
 - **Keep tooling settings in standards.** Root and package configs extend its presets instead of maintaining copied rules.
-- **Keep checks and deployment workflows in infrastructure.** Per-package manifests declare the scripts. A caller workflow or local release runner would create another release path.
+- **Keep checks and release logic in infrastructure.** Toolkit's `deploy.yml` only calls the shared workflow so npm can authorize Toolkit's identity. Per-package manifests declare the scripts.
 - **Keep publish settings only in package-local `nextnode.toml`, never `publishConfig`.** Infrastructure refuses a packed manifest containing `publishConfig` before npm login, because tarballs must not choose registry, proxy or TLS settings.
 - **Keep SDK calls behind each library's existing provider boundary.** Transport failures must cross into the library's public failure contract rather than leak SDK-specific behavior into callers.
 
