@@ -27,12 +27,14 @@ jobs:
                   const claims = JSON.parse(Buffer.from(assertion.split('.')[1], 'base64url').toString())
                   const claimNames = ['sub', 'repository', 'repository_id', 'workflow_ref', 'job_workflow_ref', 'environment', 'event_name', 'aud']
                   console.log(JSON.stringify(Object.fromEntries(claimNames.map(name => [name, claims[name] ?? null]))))
-                  const exchange = await fetch('https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/@nextnode-solutions%2fcanary', {
-                    method: 'POST',
-                    headers: { authorization: `Bearer ${assertion}` },
-                    redirect: 'error',
-                  })
-                  await exchange.body?.cancel()
-                  console.log(`npm exchange HTTP ${exchange.status}`)
-                  if (!exchange.ok) process.exitCode = 1
+                  for (const encodedSlash of ['%2F', '%2f']) {
+                    const exchange = await fetch(`https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/@nextnode-solutions${encodedSlash}canary`, {
+                      method: 'POST',
+                      headers: { authorization: `Bearer ${assertion}` },
+                      redirect: 'error',
+                    })
+                    await exchange.body?.cancel()
+                    console.log(`npm exchange (${encodedSlash}) HTTP ${exchange.status}`)
+                    if (!exchange.ok) process.exitCode = 1
+                  }
                   JS
