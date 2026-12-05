@@ -1,0 +1,19 @@
+{
+  "name": "@nextnode-solutions/canary",
+  "version": "0.1.1",
+  "description": "Verifies that NextNode Toolkit can publish packages from GitHub Actions.",
+  "license": "MIT",
+  "author": "NextNode Solutions",
+  "files": [
+    "CHANGELOG.md",
+    "canary.json"
+  ],
+  "repository": {
+    "directory": "packages/canary",
+    "type": "git",
+    "url": "git+https://github.com/NextNodeSolutions/toolkit.git"
+  },
+  "exports": {
+    ".": "./canary.json"
+  }
+}
