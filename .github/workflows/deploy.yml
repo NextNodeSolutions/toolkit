@@ -1,14 +1,15 @@
 name: Toolkit npm identity probe
 
 on:
-    push:
-        branches: [diagnose/npm-oidc]
+    pull_request:
+        branches: [main]
 
 permissions: {}
 
 jobs:
     exchange:
         name: Check npm authorization without publishing
+        if: github.event.pull_request.head.ref == 'diagnose/npm-oidc' && github.event.pull_request.head.repo.full_name == github.repository
         runs-on: ubuntu-24.04
         timeout-minutes: 3
         permissions:
