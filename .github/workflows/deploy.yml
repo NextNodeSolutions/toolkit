@@ -1,0 +1,14 @@
+name: Publish packages
+
+on:
+    pull_request:
+        branches: [deployments]
+
+jobs:
+    deploy:
+        permissions:
+            actions: read
+            contents: read
+            deployments: write
+            id-token: write
+        uses: NextNodeSolutions/infrastructure/.github/workflows/deploy.yml@main
