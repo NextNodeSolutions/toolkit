@@ -8,9 +8,8 @@ A change that weakens one is wrong, even when it compiles.
 
 1. **Keep toolkit limited to published npm packages.** Application deployment code belongs to infrastructure, so package changes cannot fork the deployment program.
 2. **Keep each package independently versioned.** Its manifest owns the version, so a release never depends on an uncommitted version bump or a second version registry.
-3. **Publish only through infrastructure after the scope owner's authorization.** Registry writes are shared state, and an unproven workflow identity must not be treated as permission to publish.
+3. **Publish releases through GitHub Actions.** The npm scope owner authorizes Trusted Publishing once per package. A merge to `main` can publish any declared version still missing from npm.
 4. **Preserve public exports and shipped assets during a move.** Packaging changes can break consumers even when the source tests pass.
-5. **Keep the imported test suites byte-identical during this migration.** A passing result must demonstrate preserved behavior rather than changed expectations.
 
 ## Architecture rules
 
@@ -41,6 +40,13 @@ Build before running an individual package's checks when it imports a built work
 
 Pack each changed publishing package with `pnpm --dir packages/NAME pack --pack-destination OUTPUT_DIRECTORY`. Compare its file list with the current npm tarball and inspect every changed public entry or asset. Keep tarballs and comparison output outside the checkout.
 
+## Pull requests
+
+1. Open the PR against `main`. State which packages it changes, what consumers will see, which checks ran, and whether a release is requested. Keep package versions unchanged for changes that should wait for a later release. For an intended release, update only the packages being released and include their changelogs.
+2. Before merging, inspect **Checks** and the **Deploy plan** summary. Compare every planned publication with the authorized release scope, even on a PR without a version bump. An unpublished version already declared on `main` can also publish. Resolve failed checks and unexpected publications before merging.
+3. For a first release, follow [npm publisher setup](docs/npm-publishing.md) from the plan and have the scope owner complete the one-time authorization just before merging. If a release requires a new version of another Toolkit package at runtime, follow the [release ordering rules](README.md#release-a-package).
+4. Merge the reviewed PR into `main`. Keep the standing `main` → `deployments` PR open. Follow its **Publish packages** run through completion for any planned release and verify the exact version and its provenance on npm. If a release fails, inspect the failed job and check which versions npm already accepted before retrying through GitHub Actions. Report the resulting versions and link to the run.
+
 ## Commits
 
 Use Conventional Commits with one intention per commit. Commit the manifest and lockfile together when dependency resolution changes. A release commit includes the package version and its user-facing changelog. Run the applicable checks against the commit rather than relying on a later fix.
@@ -56,7 +62,7 @@ Document intent, failure outcomes and conventions. Read versions, dependency lis
 
 ## Working against real systems
 
-Registry publishing, changing npm trust, changing organization rulesets and retiring core require the person's explicit go-ahead. Use local builds, tests and tarballs for verification. Do not create an Infisical project or identity for package development. Remove temporary local verification files after use.
+Get explicit authorization before merging a PR whose plan publishes packages. A request to release the named packages authorizes their publication through CI. Changes to npm trust, organization rulesets and retirement of Core require explicit authorization. Use local builds, tests and tarballs for pre-merge verification. Do not create an Infisical project or identity for package development. Remove temporary local verification files after use.
 
 ## Extending
 
