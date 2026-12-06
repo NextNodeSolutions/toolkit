@@ -67,6 +67,7 @@ const VARIANTS = new Set(
 
 const NAMESPACED_VARIANT = /^(data|aria|group|peer|has|supports|nth)-/
 
+/** @param {string} segment */
 const isKnownVariant = segment =>
 	VARIANTS.has(segment) ||
 	segment.includes('[') ||

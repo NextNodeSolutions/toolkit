@@ -4,11 +4,12 @@
 const returnedText = (statement, source) => {
 	if (statement.type !== 'IfStatement' || statement.alternate) return null
 	const { consequent } = statement
-	const guarded =
-		consequent.type === 'BlockStatement'
-			? consequent.body.length === 1 && consequent.body[0]
-			: consequent
-	if (!guarded || guarded.type !== 'ReturnStatement') return null
+	let guarded = consequent
+	if (consequent.type === 'BlockStatement') {
+		if (consequent.body.length !== 1) return null
+		guarded = consequent.body[0]
+	}
+	if (guarded?.type !== 'ReturnStatement') return null
 	return guarded.argument ? source.getText(guarded.argument) : ''
 }
 

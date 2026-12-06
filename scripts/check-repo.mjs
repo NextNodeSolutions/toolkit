@@ -31,12 +31,14 @@ const walkFiles = (dir, predicate) => {
 	return results
 }
 
+/** @param {string} entry */
+const isBuiltOrGlobEntry = entry =>
+	entry === 'dist' || entry.startsWith('dist/') || entry.includes('*')
+
 const checkDeclaredFiles = (pkgDir, pkgRel, manifest) => {
 	const declaredFiles = Array.isArray(manifest.files) ? manifest.files : []
 	for (const entry of declaredFiles) {
-		const isBuiltOrGlob =
-			entry === 'dist' || entry.startsWith('dist/') || entry.includes('*')
-		if (isBuiltOrGlob) continue
+		if (isBuiltOrGlobEntry(entry)) continue
 		if (!existsSync(join(pkgDir, entry))) {
 			recordFailure(
 				`${pkgRel}/package.json: "files" entry "${entry}" does not exist on disk`,
@@ -49,7 +51,7 @@ const checkSourceImports = (pkgDir, sourceFile) => {
 	const content = readFileSync(sourceFile, 'utf8')
 	for (const match of content.matchAll(IMPORT_PATTERN)) {
 		const specifier = match.groups?.staticSpec ?? match.groups?.dynamicSpec
-		if (!specifier || !specifier.startsWith('.')) continue
+		if (!specifier?.startsWith('.')) continue
 		const target = resolve(dirname(sourceFile), specifier)
 		if (relative(pkgDir, target).startsWith('..')) {
 			recordFailure(

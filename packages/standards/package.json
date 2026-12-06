@@ -28,7 +28,7 @@
   },
   "scripts": {
     "build": "cp src/oxfmt/base.ts src/oxfmt/base.js",
-    "lint": "oxlint",
+    "lint": "oxlint --type-aware",
     "test:unit": "vitest run"
   },
   "dependencies": {
@@ -68,7 +68,7 @@
       "optional": false
     },
     "oxlint-tsgolint": {
-      "optional": true
+      "optional": false
     },
     "tailwindcss": {
       "optional": true
