@@ -2,6 +2,7 @@
   "name": "toolkit",
   "scripts": {
     "build": "pnpm -r run build",
+    "check:repo": "node scripts/check-repo.mjs",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "lint": "pnpm build && pnpm -r run lint",
