@@ -16,7 +16,7 @@ const checkComponent = (context, name, fn) => {
 	}
 
 	const [propsParam] = fn.params
-	if (!propsParam || propsParam.type !== 'ObjectPattern') {
+	if (propsParam?.type !== 'ObjectPattern') {
 		return
 	}
 

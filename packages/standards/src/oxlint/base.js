@@ -98,8 +98,8 @@ export default defineConfig({
 		'typescript/ban-ts-comment': 'error',
 		'typescript/no-non-null-assertion': 'warn',
 		'typescript/no-inferrable-types': 'error',
-		// Type-aware rules: active only with `oxlint --type-aware`
-		// (requires the optional oxlint-tsgolint peer dependency)
+		// Type-aware rules: active with `oxlint --type-aware`
+		// (requires the oxlint-tsgolint peer dependency)
 		'typescript/no-floating-promises': 'error',
 		'typescript/no-misused-promises': 'error',
 		'typescript/prefer-nullish-coalescing': 'error',

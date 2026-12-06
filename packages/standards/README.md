@@ -5,10 +5,10 @@ Centralized development standards for NextNode projects: oxlint, oxfmt, TypeScri
 ## Installation
 
 ```sh
-pnpm add -D @nextnode-solutions/standards oxlint oxfmt
+pnpm add -D @nextnode-solutions/standards oxlint oxlint-tsgolint oxfmt
 ```
 
-Install optional peer dependencies (such as `oxlint-tsgolint`, `tsdown`, `vitest`, `tailwindcss`, `@commitlint/cli`) as needed for the presets you extend. See `package.json` for exact peer dependency ranges.
+Install optional peer dependencies (such as `tsdown`, `vitest`, `tailwindcss`, `@commitlint/cli`) as needed for the presets you extend. See `package.json` for exact peer dependency ranges.
 
 ## Exports
 
@@ -41,6 +41,8 @@ export default defineConfig({
 	extends: [standardsConfig],
 })
 ```
+
+Run linting with `oxlint --type-aware` (matching the `./lint-staged` preset) so type-aware TypeScript rules execute.
 
 ```ts
 // oxfmt.config.ts
