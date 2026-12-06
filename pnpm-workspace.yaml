@@ -17,3 +17,7 @@ catalog:
 permissions:
     tsdown:
         skills: false
+
+overrides:
+    'cross-spawn@>=7.0.0 <7.1.1': 7.1.2
+    'tinypool@<2.1.2': 2.1.2
