@@ -1,14 +1,24 @@
 /// <reference types="@nextnode-solutions/standards/vitest/vite-plugin" />
 import { getViteConfig } from 'astro/config'
 
+import { configDefaults } from 'vitest/config'
+
 export default getViteConfig({
 	test: {
 		// Environment Configuration
 		environment: 'node',
 		globals: true,
 
-		// Test Discovery
-		exclude: ['node_modules/**', 'dist/**', '.infra/**'],
+		// Test Discovery: Vitest's own exclusions are kept, since they skip every
+		// node_modules and not only the root's; build output and agents'
+		// worktrees, full checkouts of the project with their own dependencies,
+		// are skipped at any depth
+		exclude: [
+			...configDefaults.exclude,
+			'**/dist/**',
+			'**/.infra/**',
+			'**/.claude/**',
+		],
 
 		// Mock Cleanup Configuration
 		restoreMocks: true,
