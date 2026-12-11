@@ -49,6 +49,7 @@ describe('Resend Provider', () => {
 	beforeEach(() => {
 		mockClient = createMockClient()
 		// @ts-expect-error - mock client only implements the methods used by the provider
+		// oxlint-disable-next-line typescript/no-unsafe-class-instance-assignment -- the mock stands in for the SDK client
 		provider = createResendProvider(mockClient, createNoopLogger())
 	})
 
