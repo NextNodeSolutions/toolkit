@@ -41,8 +41,8 @@
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "@commitlint/cli": "^19.0.0",
-    "@commitlint/config-conventional": "^19.0.0",
+    "@commitlint/cli": "^19.0.0 || ^20.0.0 || ^21.0.0",
+    "@commitlint/config-conventional": "^19.0.0 || ^20.0.0 || ^21.0.0",
     "astro": "^6.0.0 || ^7.0.0",
     "oxfmt": ">=0.43.0",
     "oxlint": ">=1.62.0",
