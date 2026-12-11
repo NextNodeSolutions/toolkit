@@ -13,6 +13,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createEmailManager } from '../src/email-manager.js'
 
 import type { ReactElement } from 'react'
+import type { Mock } from 'vitest'
 import type { EmailProvider } from '../src/types/provider.js'
 import type { SendResult } from '../src/types/result.js'
 
@@ -39,12 +40,16 @@ const successSendResult: SendResult = {
 }
 
 let mockProvider: EmailProvider
-let mockSend: ReturnType<typeof vi.fn>
-let mockValidateConfig: ReturnType<typeof vi.fn>
+let mockSend: Mock<EmailProvider['send']>
+let mockValidateConfig: Mock<EmailProvider['validateConfig']>
 
 beforeEach(() => {
-	mockSend = vi.fn().mockResolvedValue(successSendResult)
-	mockValidateConfig = vi.fn().mockResolvedValue(true)
+	mockSend = vi
+		.fn<EmailProvider['send']>()
+		.mockResolvedValue(successSendResult)
+	mockValidateConfig = vi
+		.fn<EmailProvider['validateConfig']>()
+		.mockResolvedValue(true)
 	mockProvider = {
 		name: 'resend',
 		send: mockSend,

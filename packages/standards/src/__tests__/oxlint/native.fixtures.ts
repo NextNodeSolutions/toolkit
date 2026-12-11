@@ -259,7 +259,7 @@ ${lines(46, () => '\tn += 1')}
 
 	// js - no in-place sort, prefer toSorted
 	{
-		rule: 'eslint-plugin-unicorn(no-array-sort)',
+		rule: 'unicorn(no-array-sort)',
 		severity: 'error',
 		bad: `export function ordered(names: string[]): string[] {
 	return [...names].sort()
@@ -330,12 +330,12 @@ ${lines(46, () => '\tn += 1')}
 	return eval(code)
 }
 `,
-		// oxlint's no-eval does not catch indirect eval - documented limitation
+		// indirect eval runs in the global scope and is still eval
 		edge: `export function run(code: string): unknown {
 	return (0, eval)(code)
 }
 `,
-		edgeExpect: 'clean',
+		edgeExpect: 'fire',
 		good: `export function run(code: string): unknown {
 	return JSON.parse(code)
 }
@@ -386,7 +386,7 @@ ${lines(46, () => '\tn += 1')}
 	// js async - never .then() chains (warn: also catches the sanctioned
 	// `.catch(report)` detach idiom, so it must stay reviewable, not blocking)
 	{
-		rule: 'eslint-plugin-promise(prefer-await-to-then)',
+		rule: 'promise(prefer-await-to-then)',
 		severity: 'warning',
 		bad: `export async function load(url: string): Promise<void> {
 	fetch(url).then(res => console.log(res.ok))
@@ -440,7 +440,7 @@ export function detach(task: () => Promise<void>): void {
 
 	// js - structuredClone over JSON roundtrip
 	{
-		rule: 'eslint-plugin-unicorn(prefer-structured-clone)',
+		rule: 'unicorn(prefer-structured-clone)',
 		severity: 'error',
 		bad: `export function deepCopy(source: object): object {
 	return JSON.parse(JSON.stringify(source))
@@ -460,7 +460,7 @@ export function detach(task: () => Promise<void>): void {
 
 	// js arrays - .some()/.every() over filter().length / find() checks
 	{
-		rule: 'eslint-plugin-unicorn(prefer-array-some)',
+		rule: 'unicorn(prefer-array-some)',
 		severity: 'error',
 		bad: `type User = { role: string }
 
@@ -514,7 +514,7 @@ export function hasAdmin(users: User[]): boolean {
 
 	// js modules - named exports only
 	{
-		rule: 'eslint-plugin-import(no-default-export)',
+		rule: 'import(no-default-export)',
 		severity: 'error',
 		bad: `const settings = { mode: 'fast' }
 
@@ -563,7 +563,7 @@ export default settings
 
 	// ts - @ts-ignore is forbidden, @ts-expect-error needs a description
 	{
-		rule: 'typescript-eslint(ban-ts-comment)',
+		rule: 'typescript(ban-ts-comment)',
 		severity: 'error',
 		bad: `// @ts-ignore
 export const flagged: string = 'x'
@@ -578,7 +578,7 @@ export const tolerated: string = 'x'
 
 	// ts - non-null assertion only when provable
 	{
-		rule: 'typescript-eslint(no-non-null-assertion)',
+		rule: 'typescript(no-non-null-assertion)',
 		severity: 'warning',
 		bad: `export function size(input?: string): number {
 	return input!.length
@@ -599,7 +599,7 @@ export const tolerated: string = 'x'
 
 	// ts - let inference work, no redundant annotations
 	{
-		rule: 'typescript-eslint(no-inferrable-types)',
+		rule: 'typescript(no-inferrable-types)',
 		severity: 'error',
 		bad: `export const initial: number = 0
 `,
@@ -614,7 +614,7 @@ export const tolerated: string = 'x'
 
 	// react - stable keys, never the index
 	{
-		rule: 'eslint-plugin-react(no-array-index-key)',
+		rule: 'react(no-array-index-key)',
 		severity: 'error',
 		ext: 'tsx',
 		bad: `type Item = { id: string; label: string }
@@ -658,7 +658,7 @@ export function List({ items }: { items: Item[] }): unknown {
 
 	// react / coding R13 - one component per file (SRP proxy)
 	{
-		rule: 'eslint-plugin-react(no-multi-comp)',
+		rule: 'react(no-multi-comp)',
 		severity: 'warning',
 		ext: 'tsx',
 		bad: `export function Card(): unknown {
@@ -693,7 +693,7 @@ export function List({ labels }: { labels: string[] }): unknown {
 
 	// react composition - deep JSX trees mean the component does too much
 	{
-		rule: 'eslint-plugin-react(jsx-max-depth)',
+		rule: 'react(jsx-max-depth)',
 		severity: 'error',
 		ext: 'tsx',
 		bad: `export function Tower(): unknown {
@@ -791,7 +791,7 @@ export function send(options: SendOptions): string {
 
 	// coding R13 / ARCH 1 - god modules import the world
 	{
-		rule: 'eslint-plugin-import(max-dependencies)',
+		rule: 'import(max-dependencies)',
 		severity: 'warning',
 		bad: `${lines(21, i => `import { dep${i} } from './dep-${i}'`)}
 

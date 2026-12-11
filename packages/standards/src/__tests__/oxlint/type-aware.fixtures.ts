@@ -3,7 +3,7 @@ import type { RuleCase } from './harness'
 export const TYPE_AWARE_CASES: RuleCase[] = [
 	// js async - never fire-and-forget (the hard ban; prefer-await-to-then is the soft signal)
 	{
-		rule: 'typescript-eslint(no-floating-promises)',
+		rule: 'typescript(no-floating-promises)',
 		severity: 'error',
 		bad: `async function task(): Promise<number> {
 	return 1
@@ -35,7 +35,7 @@ export async function run(): Promise<number> {
 
 	// js async - a Promise is not a boolean
 	{
-		rule: 'typescript-eslint(no-misused-promises)',
+		rule: 'typescript(no-misused-promises)',
 		severity: 'error',
 		bad: `async function isReady(): Promise<boolean> {
 	return true
@@ -75,7 +75,7 @@ export async function gate(): Promise<string> {
 
 	// js - `??` over `||` for non-boolean defaults (the falsy trap: 0, '', false)
 	{
-		rule: 'typescript-eslint(prefer-nullish-coalescing)',
+		rule: 'typescript(prefer-nullish-coalescing)',
 		severity: 'error',
 		bad: `export function port(config: { port?: number }): number {
 	return config.port || 3000
@@ -95,7 +95,7 @@ export async function gate(): Promise<string> {
 
 	// ts - exhaustive switches over unions
 	{
-		rule: 'typescript-eslint(switch-exhaustiveness-check)',
+		rule: 'typescript(switch-exhaustiveness-check)',
 		severity: 'error',
 		bad: `type Status = 'active' | 'pending' | 'closed'
 
@@ -138,7 +138,7 @@ export function label(status: Status): string {
 
 	// js - for...in on arrays iterates keys as strings, not values
 	{
-		rule: 'typescript-eslint(no-for-in-array)',
+		rule: 'typescript(no-for-in-array)',
 		severity: 'error',
 		bad: `export function indexes(names: string[]): string[] {
 	const out: string[] = []
@@ -172,7 +172,7 @@ export function label(status: Status): string {
 
 	// js - optional chaining over && ladders
 	{
-		rule: 'typescript-eslint(prefer-optional-chain)',
+		rule: 'typescript(prefer-optional-chain)',
 		severity: 'error',
 		bad: `type User = { addr?: { city: string } }
 
@@ -201,7 +201,7 @@ export function city(user: User | undefined): string | undefined {
 
 	// validation - parsed schema output is already typed; do not narrow it again
 	{
-		rule: 'typescript-eslint(no-unnecessary-condition)',
+		rule: 'typescript(no-unnecessary-condition)',
 		severity: 'error',
 		bad: `type Configuration = { name: string }
 

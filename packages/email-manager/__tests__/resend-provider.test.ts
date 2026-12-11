@@ -12,13 +12,17 @@ import { createResendProvider } from '../src/providers/resend.js'
 
 import type { EmailMessage } from '../src/types/email.js'
 
-// Mock the Resend SDK - external API boundary, no real HTTP
+// Mock the Resend SDK - external API boundary, no real HTTP. A function, not
+// an arrow: the registry constructs the client with `new`, which Vitest only
+// allows on a function or class implementation
 vi.mock('resend', () => ({
-	Resend: vi.fn().mockImplementation((apiKey: string) => ({
-		emails: { send: vi.fn() },
-		domains: { list: vi.fn() },
-		_apiKey: apiKey,
-	})),
+	Resend: vi.fn().mockImplementation(function (apiKey: string) {
+		return {
+			emails: { send: vi.fn() },
+			domains: { list: vi.fn() },
+			_apiKey: apiKey,
+		}
+	}),
 }))
 
 interface MockResendClient {
@@ -45,6 +49,7 @@ describe('Resend Provider', () => {
 	beforeEach(() => {
 		mockClient = createMockClient()
 		// @ts-expect-error - mock client only implements the methods used by the provider
+		// oxlint-disable-next-line typescript/no-unsafe-class-instance-assignment -- the mock stands in for the SDK client
 		provider = createResendProvider(mockClient, createNoopLogger())
 	})
 

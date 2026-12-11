@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitest/config'
+import { configDefaults, defineConfig } from 'vitest/config'
 
 export default defineConfig({
 	test: {
@@ -6,8 +6,16 @@ export default defineConfig({
 		environment: 'jsdom',
 		globals: true,
 
-		// Test Discovery
-		exclude: ['node_modules/**', 'dist/**', '.infra/**'],
+		// Test Discovery: Vitest's own exclusions are kept, since they skip every
+		// node_modules and not only the root's; build output and agents'
+		// worktrees, full checkouts of the project with their own dependencies,
+		// are skipped at any depth
+		exclude: [
+			...configDefaults.exclude,
+			'**/dist/**',
+			'**/.infra/**',
+			'**/.claude/**',
+		],
 
 		// Mock Cleanup Configuration
 		restoreMocks: true,
