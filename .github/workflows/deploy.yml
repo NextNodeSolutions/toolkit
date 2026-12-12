@@ -1,11 +1,26 @@
-name: Publish packages
+# Deploys every push to main through the NextNode platform. Deploy plan refuses any
+# other content: see https://github.com/NextNodeSolutions/infrastructure.
+name: Deploy
 
 on:
-    pull_request:
-        branches: [deployments]
+    push:
+        branches: [main]
+
+permissions:
+    contents: read
 
 jobs:
     deploy:
+        permissions:
+            actions: read
+            contents: read
+            deployments: write
+            id-token: write
+            packages: write
+        uses: NextNodeSolutions/infrastructure/.github/workflows/deploy.yml@main
+        secrets:
+            NEXTNODE_DEPLOY_INFISICAL_URL: ${{ secrets.NEXTNODE_DEPLOY_INFISICAL_URL }}
+    publish-npm:
         permissions:
             actions: read
             contents: read
