@@ -1,11 +1,36 @@
-name: Publish packages
+# Deploys pushes to main and manual dispatches through the NextNode platform.
+# Deploy plan refuses any other content: see https://github.com/NextNodeSolutions/infrastructure.
+name: Deploy
 
 on:
-    pull_request:
-        branches: [deployments]
+    push:
+        branches: [main]
+    workflow_dispatch:
+        inputs:
+            environment:
+                description: Environment to deploy
+                required: true
+                type: choice
+                options:
+                    - staging
+                    - production
+
+permissions:
+    contents: read
 
 jobs:
     deploy:
+        permissions:
+            actions: read
+            contents: read
+            deployments: write
+            id-token: write
+            packages: write
+        uses: NextNodeSolutions/infrastructure/.github/workflows/deploy.yml@main
+        secrets:
+            NEXTNODE_DEPLOY_INFISICAL_URL: ${{ secrets.NEXTNODE_DEPLOY_INFISICAL_URL }}
+    publish-npm:
+        if: github.event_name == 'push'
         permissions:
             actions: read
             contents: read
