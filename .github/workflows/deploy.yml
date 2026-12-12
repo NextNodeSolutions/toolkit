@@ -1,10 +1,19 @@
-# Deploys every push to main through the NextNode platform. Deploy plan refuses any
-# other content: see https://github.com/NextNodeSolutions/infrastructure.
+# Deploys pushes to main and manual dispatches through the NextNode platform.
+# Deploy plan refuses any other content: see https://github.com/NextNodeSolutions/infrastructure.
 name: Deploy
 
 on:
     push:
         branches: [main]
+    workflow_dispatch:
+        inputs:
+            environment:
+                description: Environment to deploy
+                required: true
+                type: choice
+                options:
+                    - staging
+                    - production
 
 permissions:
     contents: read
@@ -21,6 +30,7 @@ jobs:
         secrets:
             NEXTNODE_DEPLOY_INFISICAL_URL: ${{ secrets.NEXTNODE_DEPLOY_INFISICAL_URL }}
     publish-npm:
+        if: github.event_name == 'push'
         permissions:
             actions: read
             contents: read
