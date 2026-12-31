@@ -20,4 +20,7 @@ permissions:
 
 overrides:
     'cross-spawn@>=7.0.0 <7.1.1': 7.1.2
+    'css-select@6.0.0>domutils': 4.1.2
+    'htmlparser2@10.1.0>domutils': 4.1.2
+    'js-yaml@>=4.0.0 <4.3.3': 4.3.3
     'tinypool@<2.1.2': 2.1.2
